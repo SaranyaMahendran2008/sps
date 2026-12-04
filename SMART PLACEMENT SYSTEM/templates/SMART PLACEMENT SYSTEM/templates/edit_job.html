@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job - SPS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .back {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .back {
+            background: #64748b;
+            color: white;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Job Posting</h1>
+    <p class="subtitle">Update the details of your job opportunity.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Job Title *</label>
+        <input
+            type="text"
+            name="job_title"
+            value="{{ job.job_title }}"
+            required
+        >
+
+        <label>Job Description *</label>
+        <textarea
+            name="job_description"
+            required
+        >{{ job.job_description }}</textarea>
+
+        <label>Location</label>
+        <input
+            type="text"
+            name="location"
+            value="{{ job.location or '' }}"
+        >
+
+        <label>Job Type</label>
+        <select name="job_type">
+            <option value="">Select Job Type</option>
+            <option value="Full-time" {% if job.job_type == 'Full-time' %}selected{% endif %}>Full-time</option>
+            <option value="Part-time" {% if job.job_type == 'Part-time' %}selected{% endif %}>Part-time</option>
+            <option value="Internship" {% if job.job_type == 'Internship' %}selected{% endif %}>Internship</option>
+            <option value="Remote" {% if job.job_type == 'Remote' %}selected{% endif %}>Remote</option>
+        </select>
+
+        <label>Salary</label>
+        <input
+            type="text"
+            name="salary"
+            value="{{ job.salary or '' }}"
+        >
+
+        <label>Eligibility Criteria</label>
+        <textarea name="eligibility">{{ job.eligibility or '' }}</textarea>
+
+        <label>Required CGPA (out of 10)</label>
+        <input
+            type="number"
+            name="required_cgpa"
+            min="0"
+            max="10"
+            step="0.01"
+            value="{{ job.required_cgpa if job.required_cgpa is not none else '' }}"
+        >
+
+        <label>Required Graduation Year</label>
+        <input
+            type="number"
+            name="graduation_year"
+            min="2000"
+            max="2100"
+            value="{{ job.graduation_year if job.graduation_year else '' }}"
+        >
+
+        <label>Application Deadline</label>
+        <input
+            type="date"
+            name="deadline"
+            value="{{ job.deadline.isoformat() if job.deadline else '' }}"
+        >
+
+        <div class="buttons">
+            <button type="submit">Save Changes</button>
+
+            <a href="{{ url_for('recruiter_dashboard') }}" class="back">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

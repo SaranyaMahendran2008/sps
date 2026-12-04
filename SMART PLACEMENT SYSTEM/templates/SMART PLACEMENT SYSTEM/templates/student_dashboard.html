@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1d4ed8;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #dc2626;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            color: #1d4ed8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            background: #1e40af;
+        }
+
+        .resume-card {
+            border: 2px solid #2563eb;
+        }
+
+        .resume-status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .no-resume {
+            color: #c2410c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Placement System</h2>
+
+    <a class="logout" href="{{ url_for('student_logout') }}">
+        Logout
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, {{ student.full_name }}!</h1>
+        <p>Manage your placement activities from your dashboard.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>View your personal and academic information.</p>
+            <a href="{{ url_for('student_profile') }}">View Profile</a>
+        </div>
+
+        <div class="card">
+            <h3>Edit Profile</h3>
+            <p>Update your personal and academic details.</p>
+            <a href="{{ url_for('student_edit_profile') }}">Edit Profile</a>
+        </div>
+
+        <div class="card resume-card">
+            <h3>My Resume</h3>
+
+            {% if student.resume_filename %}
+                <p class="resume-status">Resume uploaded successfully!</p>
+                <p>Upload a newer version whenever needed.</p>
+            {% else %}
+                <p class="no-resume">Resume not uploaded yet.</p>
+                <p>Upload your resume so recruiters can review it.</p>
+            {% endif %}
+
+            <a href="{{ url_for('student_resume') }}">
+                {% if student.resume_filename %}
+                    Update Resume
+                {% else %}
+                    Upload Resume
+                {% endif %}
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Available Jobs</h3>
+            <p>Explore placement opportunities and apply for jobs.</p>
+            <a href="{{ url_for('student_jobs') }}">View Jobs</a>
+        </div>
+
+        <div class="card">
+            <h3>My Applications</h3>
+            <p>Track the status of your job applications.</p>
+            <a href="{{ url_for('student_applications') }}">View Applications</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

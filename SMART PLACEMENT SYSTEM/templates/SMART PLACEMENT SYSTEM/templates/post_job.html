@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post a Job - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .form-card h1 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel {
+            padding: 12px 22px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .cancel:hover {
+            background: #475569;
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            main {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Placement System</h2>
+</header>
+
+<main>
+
+    <div class="form-card">
+
+        <h1>Post a New Job</h1>
+
+        <p class="subtitle">
+            Enter the job details below to publish a vacancy for students.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('post_job') }}">
+
+            <label>
+                Job Title <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="job_title"
+                placeholder="Example: Software Developer"
+                required
+            >
+
+            <label>
+                Job Description <span class="required">*</span>
+            </label>
+
+            <textarea
+                name="job_description"
+                placeholder="Describe the role, responsibilities and required skills..."
+                required
+            ></textarea>
+
+            <label>Job Location</label>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Example: Chennai / Bangalore / Remote"
+            >
+
+            <label>Job Type</label>
+
+            <select name="job_type">
+                <option value="">Select job type</option>
+                <option value="Full Time">Full Time</option>
+                <option value="Internship">Internship</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Contract">Contract</option>
+            </select>
+
+            <label>Salary / Package</label>
+
+            <input
+                type="text"
+                name="salary"
+                placeholder="Example: 4 LPA or ₹25,000 per month"
+            >
+
+            <label>Eligibility Criteria</label>
+
+            <textarea
+                name="eligibility"
+                placeholder="Example: B.E/B.Tech CSE, IT, ECE..."
+            ></textarea>
+
+            <label>Minimum Required CGPA</label>
+
+            <input
+                type="number"
+                name="required_cgpa"
+                step="0.01"
+                min="0"
+                max="10"
+                placeholder="Example: 7.0"
+            >
+
+            <label>Eligible Graduation Year</label>
+
+            <input
+                type="number"
+                name="graduation_year"
+                min="2000"
+                max="2100"
+                placeholder="Example: 2027"
+            >
+
+            <label>Application Deadline</label>
+
+            <input
+                type="date"
+                name="deadline"
+                min="{{ today if today else '' }}"
+            >
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Publish Job
+                </button>
+
+                <a class="cancel"
+                   href="{{ url_for('recruiter_dashboard') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

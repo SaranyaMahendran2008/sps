@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPS | Smart Placement System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:#f8f9ff; color:#18213b; }
+
+.navbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 8%; background:white; position:sticky; top:0;
+    z-index:100; box-shadow:0 4px 20px rgba(30,35,90,.06);
+}
+.logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-mark {
+    width:43px; height:43px; background:linear-gradient(135deg,#6555df,#9384ff);
+    color:white; display:flex; justify-content:center; align-items:center;
+    border-radius:12px; font-size:20px; font-weight:800;
+}
+.logo-text { font-size:23px; font-weight:800; color:#252b68; }
+.logo-text span { color:#7965ed; }
+.nav-links { display:flex; gap:35px; list-style:none; }
+.nav-links a { text-decoration:none; color:#555d77; font-weight:600; font-size:14px; }
+.nav-links a:hover { color:#7965ed; }
+.nav-button,.primary-btn {
+    background:#6555df; color:white; padding:13px 23px;
+    border-radius:9px; text-decoration:none; font-weight:700;
+}
+.hero {
+    min-height:620px; padding:90px 8%; display:flex; align-items:center;
+    justify-content:space-between; gap:50px;
+    background:radial-gradient(circle at 85% 20%,#d9d4ff 0%,transparent 30%),linear-gradient(120deg,#f4f3ff,#eef3ff);
+}
+.hero-content { max-width:600px; }
+.tag {
+    display:inline-block; padding:10px 17px; border-radius:30px;
+    background:#e6e2ff; color:#6555df; font-size:12px;
+    font-weight:800; letter-spacing:1px; margin-bottom:25px;
+}
+.hero h1 { font-size:clamp(40px,5vw,65px); line-height:1.16; color:#202750; margin-bottom:24px; }
+.hero h1 span { color:#7965ed; }
+.hero p { color:#69718b; font-size:17px; line-height:1.9; margin-bottom:32px; }
+.hero-buttons { display:flex; gap:15px; flex-wrap:wrap; }
+.secondary-btn {
+    border:1px solid #c9c6e8; color:#343b70; padding:15px 27px;
+    border-radius:10px; text-decoration:none; font-weight:700;
+}
+.hero-visual {
+    width:440px; min-height:370px; background:linear-gradient(145deg,#7965ed,#384a9d);
+    border-radius:35px; padding:35px; display:flex; align-items:center;
+    justify-content:center; box-shadow:0 25px 60px rgba(81,75,180,.23);
+}
+.dashboard-preview { width:100%; background:white; padding:25px; border-radius:20px; }
+.preview-heading { font-weight:800; font-size:17px; margin-bottom:20px; }
+.match-box { background:#f3f1ff; padding:18px; border-radius:12px; margin-bottom:15px; }
+.match-box h3 { color:#5141c6; font-size:16px; margin-bottom:8px; }
+.match-box p { font-size:13px; margin:0; }
+.progress { height:9px; background:#e6e4f4; border-radius:20px; margin-top:12px; overflow:hidden; }
+.progress span { display:block; height:100%; width:85%; background:#7965ed; }
+.preview-bottom { display:flex; justify-content:space-between; margin-top:18px; font-size:13px; color:#68708b; }
+
+.stats { display:flex; justify-content:space-around; gap:20px; flex-wrap:wrap; padding:45px 8%; background:white; }
+.stat { text-align:center; }
+.stat h2 { font-size:32px; color:#6555df; margin-bottom:7px; }
+.stat p { color:#737b92; font-size:14px; }
+
+.section { padding:85px 8%; text-align:center; }
+.section-tag { color:#7965ed; font-weight:800; font-size:12px; letter-spacing:2px; margin-bottom:15px; }
+.section h2 { font-size:37px; color:#202750; margin-bottom:15px; }
+.section-description { color:#777e94; max-width:650px; margin:0 auto 45px; line-height:1.8; }
+
+.login-container { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; }
+.login-card {
+    width:370px; padding:38px; text-align:left; background:white;
+    border:1px solid #eeedfa; border-radius:20px;
+    box-shadow:0 12px 35px rgba(40,45,100,.06); transition:.3s;
+}
+.login-card:hover { transform:translateY(-8px); }
+.card-icon {
+    width:65px; height:65px; background:#eeeaff; color:#6555df;
+    border-radius:17px; display:flex; justify-content:center;
+    align-items:center; font-size:26px; margin-bottom:25px;
+}
+.login-card h3 { font-size:23px; margin-bottom:14px; color:#252b54; }
+.login-card p { color:#777e94; line-height:1.8; font-size:14px; margin-bottom:25px; }
+.card-btn {
+    display:block; text-align:center; padding:13px;
+    background:#6555df; color:white; border-radius:9px;
+    text-decoration:none; font-weight:700;
+}
+.recruiter .card-icon { background:#e3f7f3; color:#159c88; }
+.recruiter .card-btn { background:#159c88; }
+
+.features-section { background:#f0efff; }
+.feature-container { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.feature-card { background:white; padding:30px 22px; border-radius:16px; text-align:left; }
+.feature-card i { font-size:27px; color:#7965ed; margin-bottom:20px; }
+.feature-card h3 { font-size:18px; margin-bottom:12px; }
+.feature-card p { font-size:14px; color:#777e94; line-height:1.7; }
+
+.ai-section { padding:85px 8%; }
+.ai-box {
+    background:linear-gradient(120deg,#282d68,#6555df); color:white;
+    padding:65px; border-radius:25px; display:flex;
+    align-items:center; justify-content:space-between; gap:40px;
+}
+.ai-content { max-width:650px; }
+.ai-content h2 { font-size:35px; margin-bottom:20px; }
+.ai-content p { color:#e0dfff; line-height:1.9; margin-bottom:25px; }
+.ai-icon { font-size:110px; color:#d6d0ff; }
+
+.about { padding:80px 12%; text-align:center; background:white; }
+.about h2 { font-size:35px; margin-bottom:20px; color:#202750; }
+.about p { max-width:850px; margin:auto; color:#737b92; line-height:2; }
+
+footer { background:#202750; color:white; padding:40px 8%; text-align:center; }
+footer h2 { margin-bottom:12px; font-size:27px; }
+footer h2 span { color:#a99aff; }
+footer p { color:#c5c8db; font-size:14px; line-height:1.8; }
+
+@media(max-width:950px) {
+    .hero { flex-direction:column; text-align:center; }
+    .hero-buttons { justify-content:center; }
+    .hero-visual { width:min(100%,440px); }
+    .feature-container { grid-template-columns:repeat(2,1fr); }
+    .ai-box { flex-direction:column; text-align:center; }
+}
+@media(max-width:650px) {
+    .navbar { flex-direction:column; gap:18px; }
+    .nav-links { gap:15px; flex-wrap:wrap; justify-content:center; }
+    .nav-button { display:none; }
+    .feature-container { grid-template-columns:1fr; }
+    .section h2 { font-size:29px; }
+    .ai-box { padding:35px 22px; }
+    .ai-content h2 { font-size:27px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="logo">
+        <div class="logo-mark">S</div>
+        <div class="logo-text">SPS<span>.</span></div>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About Us</a></li>
+    </ul>
+    <a href="#login" class="nav-button">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag"><i class="fa-solid fa-wand-magic-sparkles"></i> AI POWERED PLACEMENT PLATFORM</div>
+        <h1>Your Skills.<br>Your Future.<br><span>Your Opportunity.</span></h1>
+        <p>
+            Discover the right career opportunities with intelligent skill matching.
+            Connecting talented students with companies through a smarter,
+            simpler and more transparent placement process.
+        </p>
+        <div class="hero-buttons">
+            <a href="#login" class="primary-btn">Explore Opportunities <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="dashboard-preview">
+            <div class="preview-heading">SPS | AI Job Match Overview</div>
+            <div class="match-box">
+                <h3><i class="fa-solid fa-circle-check"></i> Great Match Found!</h3>
+                <p>Software Developer</p>
+                <div class="progress"><span></span></div>
+            </div>
+            <div class="match-box">
+                <h3>Skill Compatibility</h3>
+                <p>Python · Java · SQL</p>
+            </div>
+            <div class="preview-bottom">
+                <span>Intelligent Skill Matching</span>
+                <i class="fa-solid fa-brain"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat"><h2>AI</h2><p>Smart Skill Matching</p></div>
+    <div class="stat"><h2>360°</h2><p>Placement Management</p></div>
+    <div class="stat"><h2>24/7</h2><p>Opportunity Access</p></div>
+    <div class="stat"><h2>1</h2><p>Unified Platform</p></div>
+</section>
+
+<section class="section" id="login">
+    <div class="section-tag">GET STARTED WITH SPS</div>
+    <h2>Choose Your Journey</h2>
+    <p class="section-description">
+        Whether you are looking for your dream career or searching for talented
+        candidates, SPS brings the right opportunities together.
+    </p>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="card-icon"><i class="fa-solid fa-user-graduate"></i></div>
+            <h3>For Students</h3>
+            <p>
+                Build your professional profile, showcase your skills, upload your
+                resume and discover job opportunities matched to your qualifications.
+            </p>
+            <a href="{{ url_for('student_login') }}" class="card-btn">
+                Student Portal <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="login-card recruiter">
+            <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+            <h3>For Recruiters</h3>
+            <p>
+                Discover talented students, publish job opportunities, review
+                applications and manage your recruitment process efficiently.
+            </p>
+            <a href="{{ url_for('recruiter_login') }}" class="card-btn">
+                Recruiter Portal <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section features-section" id="features">
+    <div class="section-tag">WHY CHOOSE SPS</div>
+    <h2>Smarter Placement. Better Opportunities.</h2>
+    <p class="section-description">
+        Everything needed to make campus recruitment more intelligent,
+        transparent and organized.
+    </p>
+    <div class="feature-container">
+        <div class="feature-card">
+            <i class="fa-solid fa-brain"></i>
+            <h3>AI Skill Matching</h3>
+            <p>Compare student skills and resumes with company requirements intelligently.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>Job Opportunities</h3>
+            <p>Discover relevant vacancies based on academic and skill eligibility.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Application Tracking</h3>
+            <p>Monitor applications and stay informed about recruitment progress.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-bell"></i>
+            <h3>Smart Notifications</h3>
+            <p>Receive updates about applications, shortlisting and interview schedules.</p>
+        </div>
+    </div>
+</section>
+
+<section class="ai-section">
+    <div class="ai-box">
+        <div class="ai-content">
+            <div class="section-tag" style="color:#d6d0ff">INTELLIGENT RECRUITMENT</div>
+            <h2>The Right Talent. The Right Opportunity.</h2>
+            <p>
+                SPS uses AI-based matching to compare student qualifications,
+                technical skills and resume information with recruiter requirements.
+                It recommends suitable opportunities and helps recruiters identify
+                relevant candidates.
+            </p>
+            <a href="#login" class="secondary-btn">Explore SPS</a>
+        </div>
+        <div class="ai-icon"><i class="fa-solid fa-microchip"></i></div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-tag">ABOUT SPS</div>
+    <h2>Redefining Campus Recruitment</h2>
+    <p>
+        Smart Placement System (SPS) is an AI-powered platform designed to simplify
+        the traditional campus recruitment process. It connects students, recruiters
+        and college management through a centralized digital platform. By combining
+        academic eligibility checking and intelligent skill matching, SPS makes the
+        placement process more organized, transparent and efficient.
+    </p>
+</section>
+
+<footer>
+    <h2>SPS<span>.</span></h2>
+    <p>
+        Smart Placement System<br>
+        Connecting Skills with Opportunities.<br><br>
+        © 2026 SPS. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>

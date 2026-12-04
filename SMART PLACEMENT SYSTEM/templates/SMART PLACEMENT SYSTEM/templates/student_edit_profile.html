@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student Profile - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .cancel {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel {
+            background: #64748b;
+            color: white;
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Placement System</h2>
+</header>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h2>Edit Student Profile</h2>
+
+        <p>Update your personal and academic information below.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('student_edit_profile') }}">
+
+            <label>Full Name *</label>
+            <input type="text" name="full_name"
+                   value="{{ student.full_name }}" required>
+
+            <label>Register Number *</label>
+            <input type="text" name="register_number"
+                   value="{{ student.register_number }}" required>
+
+            <label>Email Address *</label>
+            <input type="email" name="email"
+                   value="{{ student.email }}" required>
+
+            <label>Phone Number *</label>
+            <input type="tel" name="phone"
+                   value="{{ student.phone }}" required>
+
+            <label>Department</label>
+            <input type="text" name="department"
+                   value="{{ student.department or '' }}">
+
+            <label>Year of Study</label>
+            <input type="text" name="year"
+                   value="{{ student.year or '' }}">
+
+            <label>CGPA</label>
+            <input type="number" name="cgpa"
+                   step="0.01" min="0" max="10"
+                   value="{{ student.cgpa if student.cgpa is not none else '' }}">
+
+            <label>Graduation Year</label>
+            <input type="number" name="graduation_year"
+                   min="2000" max="2100"
+                   value="{{ student.graduation_year or '' }}">
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a class="cancel"
+                   href="{{ url_for('student_profile') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .profile-card h2 {
+            color: #172554;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+            color: #475569;
+        }
+
+        .detail strong {
+            display: inline-block;
+            width: 190px;
+            color: #172554;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            background: #64748b;
+        }
+
+        .back:hover {
+            background: #475569;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .detail strong {
+                display: block;
+                width: auto;
+                margin-bottom: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Placement System</h2>
+
+    <a class="logout" href="{{ url_for('student_logout') }}">
+        Logout
+    </a>
+</header>
+
+<main>
+
+    <div class="profile-card">
+
+        <h2>My Student Profile</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="detail">
+            <strong>Full Name:</strong>
+            {{ student.full_name }}
+        </div>
+
+        <div class="detail">
+            <strong>Register Number:</strong>
+            {{ student.register_number }}
+        </div>
+
+        <div class="detail">
+            <strong>Email Address:</strong>
+            {{ student.email }}
+        </div>
+
+        <div class="detail">
+            <strong>Phone Number:</strong>
+            {{ student.phone }}
+        </div>
+
+        <div class="detail">
+            <strong>Department:</strong>
+            {{ student.department or "Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Year of Study:</strong>
+            {{ student.year or "Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>CGPA:</strong>
+            {{ student.cgpa if student.cgpa is not none else "Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Graduation Year:</strong>
+            {{ student.graduation_year or "Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Username:</strong>
+            {{ student.username }}
+        </div>
+
+        <div class="buttons">
+
+            <a class="button"
+               href="{{ url_for('student_edit_profile') }}">
+                Edit Profile
+            </a>
+
+            <a class="button back"
+               href="{{ url_for('student_dashboard') }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - SPS</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263247;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        .application-card {
+            background: white;
+            padding: 23px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+        .application-card h2 { color: #1d4ed8; }
+        .status {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .jobs-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Smart Placement System</h2>
+    <nav>
+        <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('student_jobs') }}">Available Jobs</a>
+        <a href="{{ url_for('student_logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>My Applications</h1>
+    <p>View the jobs you have applied for and check your application status.</p>
+
+    {% if applications %}
+        {% for application in applications %}
+            <div class="application-card">
+                <h2>{{ application.job.job_title }}</h2>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ application.job.company_name }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ application.job.location or 'Not specified' }}
+                </p>
+
+                <p>
+                    <strong>Applied On:</strong>
+                    {{ application.applied_at.strftime('%d-%m-%Y') }}
+                </p>
+
+                <p><strong>Application Status:</strong></p>
+                <span class="status">{{ application.status }}</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <h3>You have not applied for any jobs yet.</h3>
+            <p>Browse available jobs and submit your first application.</p>
+            <a class="jobs-link" href="{{ url_for('student_jobs') }}">
+                Browse Available Jobs
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

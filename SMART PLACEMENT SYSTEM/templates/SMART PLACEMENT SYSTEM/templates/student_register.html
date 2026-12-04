@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration | SPS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F5F7FC;
+    color: #26324B;
+    min-height: 100vh;
+}
+
+nav {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E9EAF2;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #26324B;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #7669D8;
+}
+
+.home-link {
+    color: #68738B;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+.registration-card {
+    width: 100%;
+    max-width: 850px;
+    background: white;
+    border: 1px solid #E9EAF2;
+    border-radius: 18px;
+    padding: 40px 50px;
+    box-shadow: 0 12px 40px rgba(40,50,80,0.06);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background: #EFEEFF;
+    color: #7669D8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.heading h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #8992A5;
+    font-size: 14px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 28px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E9EAF2;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    margin-bottom: 5px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #46516A;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #DFE3ED;
+    border-radius: 8px;
+    background: #FAFBFE;
+    color: #26324B;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #8C80E8;
+    box-shadow: 0 0 0 3px rgba(118,105,216,0.09);
+}
+
+.input-group input::placeholder {
+    color: #A7AFBF;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 25px;
+    color: #7A8499;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #7669D8;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: #7669D8;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #6356C7;
+    transform: translateY(-2px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #8992A5;
+}
+
+.login-link a {
+    color: #7669D8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #EFEEFF;
+    color: #5549B5;
+    font-size: 13px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #E9EAF2;
+    color: #929BAD;
+    font-size: 11px;
+}
+
+@media(max-width: 650px) {
+    .registration-card {
+        padding: 30px 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        padding: 18px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="logo">SPS<span>.</span></a>
+    <a href="{{ url_for('home') }}" class="home-link">← Back to Home</a>
+</nav>
+
+<main class="container">
+
+<div class="registration-card">
+
+    <div class="heading">
+        <div class="tag">STUDENT REGISTRATION</div>
+        <h1>Create Your Account</h1>
+        <p>Join SPS and discover opportunities for your future career.</p>
+    </div>
+
+    <!-- Flask messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Registration Form -->
+    <form id="registrationForm"
+          method="POST"
+          action="{{ url_for('student_register') }}">
+
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label for="fullname">Full Name *</label>
+                <input type="text"
+                       id="fullname"
+                       name="full_name"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="register">Register Number *</label>
+                <input type="text"
+                       id="register"
+                       name="register_number"
+                       placeholder="Enter register number"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">College Email *</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       placeholder="Enter phone number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">Academic Information</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label for="department">Department *</label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option>Computer Science Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Electronics and Communication Engineering</option>
+                    <option>Electrical and Electronics Engineering</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Artificial Intelligence and Data Science</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="year">Year of Study *</label>
+                <select id="year" name="year" required>
+                    <option value="">Select Year</option>
+                    <option>First Year</option>
+                    <option>Second Year</option>
+                    <option>Third Year</option>
+                    <option>Final Year</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="cgpa">Current CGPA *</label>
+                <input type="number"
+                       id="cgpa"
+                       name="cgpa"
+                       placeholder="Enter CGPA"
+                       min="0"
+                       max="10"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="graduation">Expected Graduation Year *</label>
+                <select id="graduation"
+                        name="graduation_year"
+                        required>
+                    <option value="">Select Year</option>
+                    <option>2027</option>
+                    <option>2028</option>
+                    <option>2029</option>
+                    <option>2030</option>
+                </select>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">Account Information</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label for="username">Create Username *</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Choose a username"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Create Password *</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Create a password"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div class="input-group full-width">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirm_password"
+                       placeholder="Re-enter your password"
+                       minlength="8"
+                       required>
+            </div>
+
+        </div>
+
+        <label class="terms">
+            <input type="checkbox" id="terms" required>
+            <span>
+                I confirm that the information provided above is accurate
+                and agree to the SPS registration terms.
+            </span>
+        </label>
+
+        <button type="submit" class="submit-btn">
+            Create Student Account →
+        </button>
+
+    </form>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="{{ url_for('student_login') }}">Sign In</a>
+    </p>
+
+</div>
+
+</main>
+
+<footer>
+    © 2026 SPS – Smart Placement System. All Rights Reserved.
+</footer>
+
+</body>
+</html>

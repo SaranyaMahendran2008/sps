@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Jobs - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+        }
+
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button, .clear-btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .clear-btn {
+            background: #64748b;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .job-card h2 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .detail {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #475569;
+        }
+
+        .description {
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .eligible {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .not-eligible {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .applied {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 20px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .apply-btn:hover {
+            background: #166534;
+        }
+
+        .apply-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .warning {
+            padding: 14px;
+            background: #fff7ed;
+            color: #9a3412;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .job-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Available Placement Opportunities</h1>
+
+    <p style="text-align:center;">
+        Welcome, {{ student.full_name }}
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if student.cgpa is none or student.graduation_year is none %}
+        <div class="warning">
+            Please complete your CGPA and graduation year in your profile
+            to check job eligibility accurately.
+        </div>
+    {% endif %}
+
+    <!-- JOB SEARCH AND FILTER -->
+
+    <div class="search-box">
+
+        <h3>Search and Filter Jobs</h3>
+
+        <form method="GET" action="{{ url_for('student_jobs') }}">
+
+            <div class="search-grid">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search job title or company"
+                    value="{{ search }}"
+                >
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Enter location"
+                    value="{{ location }}"
+                >
+
+                <select name="job_type">
+
+                    <option value="">All Job Types</option>
+
+                    <option value="Full-time"
+                        {% if job_type == 'Full-time' %}selected{% endif %}>
+                        Full-time
+                    </option>
+
+                    <option value="Part-time"
+                        {% if job_type == 'Part-time' %}selected{% endif %}>
+                        Part-time
+                    </option>
+
+                    <option value="Internship"
+                        {% if job_type == 'Internship' %}selected{% endif %}>
+                        Internship
+                    </option>
+
+                    <option value="Remote"
+                        {% if job_type == 'Remote' %}selected{% endif %}>
+                        Remote
+                    </option>
+
+                </select>
+
+                <button type="submit">Search Jobs</button>
+
+                <a class="clear-btn" href="{{ url_for('student_jobs') }}">
+                    Clear Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <h3>Job Listings ({{ jobs|length }})</h3>
+
+    {% if jobs %}
+
+        {% for job in jobs %}
+
+            <div class="job-card">
+
+                <h2>{{ job.job_title }}</h2>
+
+                <h3>{{ job.company_name }}</h3>
+
+                <div class="job-details">
+
+                    <div class="detail">
+                        <strong>Location</strong>
+                        {{ job.location or 'Not specified' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Job Type</strong>
+                        {{ job.job_type or 'Not specified' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Salary</strong>
+                        {{ job.salary or 'Not specified' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Required CGPA</strong>
+                        {{ job.required_cgpa if job.required_cgpa is not none else 'Not specified' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Graduation Year</strong>
+                        {{ job.graduation_year or 'Not specified' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Deadline</strong>
+                        {{ job.deadline.strftime('%d-%m-%Y') if job.deadline else 'Not specified' }}
+                    </div>
+
+                </div>
+
+                <h4>Job Description</h4>
+
+                <p class="description">
+                    {{ job.job_description }}
+                </p>
+
+                {% if job.eligibility %}
+
+                    <h4>Additional Eligibility</h4>
+
+                    <p>{{ job.eligibility }}</p>
+
+                {% endif %}
+
+                {% if job.id in applied_job_ids %}
+
+                    <span class="status applied">
+                        Already Applied
+                    </span>
+
+                    <br>
+
+                    <button class="apply-btn" disabled>
+                        Application Submitted
+                    </button>
+
+                {% elif job_eligibility[job.id] %}
+
+                    <span class="status not-eligible">
+                        Not Eligible
+                    </span>
+
+                    <ul>
+                        {% for reason in job_eligibility[job.id] %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <button class="apply-btn" disabled>
+                        Cannot Apply
+                    </button>
+
+                {% else %}
+
+                    <span class="status eligible">
+                        Eligible
+                    </span>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('apply_job', job_id=job.id) }}"
+                    >
+                        <button class="apply-btn" type="submit">
+                            Apply Now
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Matching Jobs Found</h2>
+            <p>Try changing your search keywords or filters.</p>
+        </div>
+
+    {% endif %}
+
+    <a class="back-link" href="{{ url_for('student_dashboard') }}">
+        ← Back to Student Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

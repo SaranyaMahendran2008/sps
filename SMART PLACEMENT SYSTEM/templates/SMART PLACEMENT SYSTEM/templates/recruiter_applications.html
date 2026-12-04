@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Applications - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+            margin-bottom: 30px;
+        }
+
+        .application-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .application-card h2 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .detail {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #475569;
+        }
+
+        .resume-link {
+            display: inline-block;
+            margin: 10px 0;
+            padding: 11px 18px;
+            background: #15803d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .resume-link:hover {
+            background: #166534;
+        }
+
+        .no-resume {
+            display: inline-block;
+            margin: 10px 0;
+            padding: 11px 15px;
+            background: #fff7ed;
+            color: #c2410c;
+            border-radius: 6px;
+        }
+
+        .status-form {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-right: 8px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .application-card {
+                padding: 18px;
+            }
+
+            select {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Job Applications</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+            <div class="application-card">
+
+                <h2>{{ application.student.full_name }}</h2>
+
+                <h3>Applied Job: {{ application.job.job_title }}</h3>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <strong>Register Number</strong>
+                        {{ application.student.register_number }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Email</strong>
+                        {{ application.student.email }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Phone</strong>
+                        {{ application.student.phone }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Department</strong>
+                        {{ application.student.department or 'Not provided' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Year</strong>
+                        {{ application.student.year or 'Not provided' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>CGPA</strong>
+                        {{ application.student.cgpa if application.student.cgpa is not none else 'Not provided' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Graduation Year</strong>
+                        {{ application.student.graduation_year or 'Not provided' }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Applied Date</strong>
+                        {{ application.applied_at.strftime('%d-%m-%Y') }}
+                    </div>
+
+                    <div class="detail">
+                        <strong>Application Status</strong>
+                        {{ application.status }}
+                    </div>
+
+                </div>
+
+                <h3>Student Resume</h3>
+
+                {% if application.student.resume_filename %}
+
+                    <a
+                        class="resume-link"
+                        href="{{ url_for('recruiter_resume', student_id=application.student.id) }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        View / Download Resume
+                    </a>
+
+                {% else %}
+
+                    <span class="no-resume">
+                        Student has not uploaded a resume.
+                    </span>
+
+                {% endif %}
+
+                <form
+                    class="status-form"
+                    method="POST"
+                    action="{{ url_for('update_application_status', application_id=application.id) }}"
+                >
+
+                    <label for="status-{{ application.id }}">
+                        Update Application Status:
+                    </label>
+
+                    <select
+                        name="status"
+                        id="status-{{ application.id }}"
+                        required
+                    >
+                        <option value="Applied"
+                            {% if application.status == 'Applied' %}selected{% endif %}>
+                            Applied
+                        </option>
+
+                        <option value="Shortlisted"
+                            {% if application.status == 'Shortlisted' %}selected{% endif %}>
+                            Shortlisted
+                        </option>
+
+                        <option value="Rejected"
+                            {% if application.status == 'Rejected' %}selected{% endif %}>
+                            Rejected
+                        </option>
+
+                        <option value="Selected"
+                            {% if application.status == 'Selected' %}selected{% endif %}>
+                            Selected
+                        </option>
+                    </select>
+
+                    <button type="submit">
+                        Update Status
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Applications Yet</h2>
+            <p>Student applications will appear here when students apply for your jobs.</p>
+        </div>
+
+    {% endif %}
+
+    <a class="back-link" href="{{ url_for('recruiter_dashboard') }}">
+        ← Back to Recruiter Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

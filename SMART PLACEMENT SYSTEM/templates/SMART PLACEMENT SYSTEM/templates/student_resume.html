@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - SPS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #f8fafc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .current-resume {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+        }
+
+        .no-resume {
+            margin-top: 25px;
+            padding: 18px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Upload Your Resume</h1>
+
+    <p class="subtitle">
+        Smart Placement System - Student Portal
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="info">
+        <strong>Resume upload instructions:</strong>
+        <ul>
+            <li>Accepted formats: PDF, DOC, DOCX.</li>
+            <li>Maximum file size: 5 MB.</li>
+            <li>Upload your latest and updated resume.</li>
+            <li>Uploading a new resume replaces your previous resume.</li>
+        </ul>
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('student_resume') }}"
+          enctype="multipart/form-data">
+
+        <label for="resume">Choose your resume</label>
+
+        <input
+            type="file"
+            id="resume"
+            name="resume"
+            accept=".pdf,.doc,.docx"
+            required
+        >
+
+        <button type="submit">
+            Upload Resume
+        </button>
+
+    </form>
+
+    {% if student.resume_filename %}
+
+        <div class="current-resume">
+            <strong>Your resume is uploaded!</strong>
+            <p>File: {{ student.resume_filename }}</p>
+        </div>
+
+    {% else %}
+
+        <div class="no-resume">
+            <strong>No resume uploaded yet.</strong>
+            <p>Please upload your resume to make it available to recruiters when you apply for jobs.</p>
+        </div>
+
+    {% endif %}
+
+    <a class="back-link"
+       href="{{ url_for('student_dashboard') }}">
+        ← Back to Student Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
